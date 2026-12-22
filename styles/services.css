@@ -183,6 +183,11 @@
     gap: 40px !important;
 }
 
+.work-process h3 {
+    text-align: left;
+    word-wrap:normal;
+}
+
 
 
 .work-process:hover { 

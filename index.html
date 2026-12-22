@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Tiny Duck Softwares</title>
     <link rel="stylesheet" href="index.css">
     <link rel="stylesheet" href="styles/navbar.css">
@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="styles/clients.css">
     <link rel="stylesheet" href="styles/identity.css">
     <link rel="stylesheet" href="styles/footer.css">
+    <link rel="stylesheet" href="responsive.css">
 
     <!-- SEO -->
     <meta name="description" content="Tiny Duck Softwares is a small software development company building web development, mobile apps, custom software solutions, and automation tools for small to mid-sized businesses in Mozambique.">
@@ -94,6 +95,7 @@
         ]
         }
     </script>
+    
 </head>
 <body>
 
@@ -107,7 +109,12 @@
                     <img id="nav-logo" src="assets/images/tiny-duck-logo-clear.svg" alt="Logo">
                 </a>
             </div>
-            <div class="navbar-center">
+
+            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="navbar-center" id="nav-menu">
                 <!-- buttons -->
                 <a id="nav-button" href="#services">Services</a>
                 <a id="nav-button" href="#work">Work</a>
@@ -913,14 +920,14 @@
      </div>
 
      <!-- CLIENTS SECTION HERE -->
-     <div class="clients section" style="padding-top: 10px;" id="clients">
+     <!-- <div class="clients section" style="padding-top: 10px;" id="clients">
         <div class="section-container">
             <section class="page-title">
                 <div class="title-container">
-                    <!-- <div class="subtitle">
+                    <div class="subtitle">
                         <span class="section-title-line"></span>
                         <span>WHO WE'VE WORKED WITH:</span>
-                    </div> -->
+                    </div>
 
                     <h1>Our Clients:</h1>
                 </div>
@@ -932,14 +939,14 @@
                     </a>
                 </div>
                 <div class="client">
-                    <!-- <a href="https://www.masc.co.mz/"> -->
+                    <a href="https://www.masc.co.mz/">
                        <img src="assets/images/masc.png" title="Fundação MASC" alt="Fundação MASC"> 
-                    <!-- </a> -->
+                    </a>
                 </div>
             </div>
 
         </div>
-     </div>
+     </div> -->
      
 
 
@@ -1220,6 +1227,24 @@
         </div>
 </footer>
 
+<script>
+        const navbar = document.querySelector('.navbar');
+        const toggle = document.querySelector('.nav-toggle');
 
+        function setMenu(open) {
+            navbar.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', open);
+        }
+
+        toggle.addEventListener('click', () => setMenu(!navbar.classList.contains('open')));
+
+        // close after tapping a link
+        document.querySelectorAll('#nav-menu a').forEach(a =>
+            a.addEventListener('click', () => setMenu(false)));
+
+        // close with Escape, or if the window grows back to desktop
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+        window.matchMedia('(min-width: 701px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+    </script>
 </body>
 </html>
