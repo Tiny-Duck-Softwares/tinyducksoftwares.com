@@ -121,6 +121,10 @@
                 <a id="nav-button" href="#about">About</a>
                 <a id="nav-button" href="#contact">Contact Us</a>
             </div>
+            <div class="lang-switch" role="group" aria-label="Language / Idioma">
+                <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+                <button type="button" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="false">PT</button>
+            </div>
             <!-- <div class="navbar-right">
                 
             </div> -->
@@ -887,27 +891,29 @@
                         <article class="project">
                         <h3 class="project-title" tabindex="0">Gym Website</h3>
                         <div class="project-detail">
-                            <img src="https://yavuzceliker.github.io/sample-images/image-1022.jpg" alt="Screenshot of the gym website" loading="lazy">
+                            <!-- <img src="./assets/gifs/work-gym-website-v.gif" alt="Screenshot of the gym website" loading="lazy"> -->
+                             <video style="width: 100%; height: auto;" src="./assets/videos/work-gym-website.webm" alt="Video of Gym Website" loading="lazy" autoplay muted loop playsinline></video>
                             <p>A fast, mobile-first site for a local gym with class timetables, membership plans and an online sign-up form.</p>
-                            <a class="project-link" href="https://example.com/gym" target="_blank" rel="noopener">Visit project</a>
+                            <a class="project-link" href="https://leonardobloom.github.io/gym-website/" target="_blank" rel="noopener">Visit</a>
                         </div>
                         </article>
 
                         <article class="project">
-                        <h3 class="project-title" tabindex="0">Business Portfolio Website</h3>
+                        <h3 class="project-title" tabindex="0">Car Ride Company Website</h3>
                         <div class="project-detail">
-                            <img src="https://yavuzceliker.github.io/sample-images/image-1020.jpg" alt="Screenshot of the business portfolio website" loading="lazy">
-                            <p>A clean portfolio site that presents a company's services, past work and contact details in one place.</p>
-                            <a class="project-link" href="https://example.com/portfolio" target="_blank" rel="noopener">Visit project</a>
+                            <!-- size the video to fit the container -->
+                            <video style="width: 100%; height: auto;" src="./assets/videos/work-moozi.webm" alt="Video of Car Ride Website" loading="lazy" autoplay muted loop playsinline></video>
+                            <p>A modern website for a car ride company that showcases their services and allows users to book rides online.</p>
+                            <a class="project-link" href="https://www.moozi.co.mz" target="_blank" rel="noopener">Visit</a>
                         </div>
                         </article>
 
                         <article class="project">
                         <h3 class="project-title" tabindex="0">Project Management Platform</h3>
                         <div class="project-detail">
-                            <img src="https://yavuzceliker.github.io/sample-images/image-1021.jpg" alt="Screenshot of the project management platform" loading="lazy">
+                            <img src="./assets/images/work-project-manager.png" alt="Screenshot of the project management platform" loading="lazy">
                             <p>A web platform for planning tasks, tracking progress and keeping teams aligned on deadlines.</p>
-                            <a class="project-link" href="https://example.com/pm" target="_blank" rel="noopener">Visit project</a>
+                            <!-- <a class="project-link" href="https://example.com/pm" target="_blank" rel="noopener">Visit</a> -->
                         </div>
                         </article>
 
@@ -1122,20 +1128,20 @@
                     aria-label="Facebook">
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
-                    <a 
+                    <!-- <a 
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram">
                         <i class="fa-brands fa-instagram"></i>
-                    </a>
+                    </a> -->
 
 
-                    <a 
+                    <!-- <a 
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="X">
                         <i class="fa-brands fa-x-twitter"></i>
-                    </a>
+                    </a> -->
 
                     <!-- <a 
                     target="_blank"
@@ -1246,5 +1252,138 @@
         document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
         window.matchMedia('(min-width: 701px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
     </script>
+<script>
+/* EN / PT switch. Keys are the English text exactly as written in the page:
+   if you edit English copy above, update the matching key here. */
+(() => {
+    const pt = {
+    "Services": "Serviços",
+    "Work": "Projectos",
+    "About": "Sobre Nós",
+    "Contact Us": "Contacte-nos",
+    "Welcome To": "Bem-vindo à",
+    "We build websites, mobile apps, custom software, and automation solutions for businesses and organizations.": "Criamos websites, aplicações móveis, software à medida e soluções de automação para empresas e organizações.",
+    "Start a Project": "Iniciar um projecto",
+    "How it starts": "Como começa",
+    "From an idea to a reality": "Da ideia à realidade",
+    "We talk about it": "Conversamos",
+    "Tell us what's slowing you down. No tech jargon required, just the problem as you see it.": "Diga-nos o que está a atrasar o seu trabalho. Sem linguagem técnica, apenas o problema tal como o vê.",
+    "We build it": "Desenvolvemos",
+    "We design and build it, keeping you in the loop the whole way through, making sure you get what you want.": "Desenhamos e desenvolvemos a solução, mantendo-o sempre informado, para garantir que recebe o que pretende.",
+    "We launch it": "Lançamos",
+    "We launch it and make sure it's working as expected before handoff.": "Lançamos e confirmamos que tudo funciona como esperado antes da entrega.",
+    "We support you": "Atendemos",
+    "We stick around after launch. You use it, tell us what's working and what isn't, and we refine it.": "Continuamos consigo após o lançamento. Faça uso, diga-nos o que funciona e o que não funciona, e nós melhoramos.",
+    "What we offer": "O que oferecemos",
+    "Our Services": "Os nossos serviços",
+    "Web Development": "Desenvolvimento Web",
+    "We design and build fast, reliable websites with clean layouts that make it obvious what you do and how to reach you.": "Criamos websites rápidos e fiáveis, com um design limpo que mostra claramente o que faz e como o contactar.",
+    "Business & corporate websites": "Websites empresariais e institucionais",
+    "Landing pages": "Páginas simples",
+    "Responsive design": "Design responsivo",
+    "Contact forms & integrations": "Formulários de contacto e integrações",
+    "SEO-friendly structure": "Estrutura optimizada para SEO",
+    "Performance optimization": "Optimização de desempenho",
+    "> Get a Quote": "> Pedir Cotação",
+    "Web Design": "Design Web",
+    "Clean layouts that make it obvious what you do and how to reach you. Design that serves the visitor first, decoration second.": "Layouts limpos e design que serve primeiro o visitante e só depois decora.",
+    "Visual identity & layout design": "Identidade visual e layout",
+    "Wireframes & user flow mapping": "Wireframes e fluxos de utilizador",
+    "Custom UI components": "Componentes de interface à medida",
+    "Brand-consistent styling": "Estilo coerente com a marca",
+    "Accessibility-conscious design": "Design atento à acessibilidade",
+    "Design handoff for development": "Entrega do design para desenvolvimento",
+    "Mobile App Development": "Desenvolvimento de Aplicativos Mobile",
+    "iOS and Android apps built from one codebase, so you reach both platforms without paying to build everything twice.": "Aplicações iOS e Android a partir de uma única base de código, para chegar às duas plataformas sem pagar duas vezes.",
+    "iOS & Android apps (single codebase)": "Apps iOS e Android",
+    "Push notifications": "Notificações push",
+    "Offline-first functionality": "Funcionamento offline",
+    "App store submission support": "Apoio na publicação nas lojas de apps",
+    "In-app payments & bookings": "Pagamentos e reservas na app",
+    "Ongoing updates & maintenance": "Manutenção e actualizações contínuas",
+    "Custom Software Development": "Desenvolvimento de Software",
+    "Tools shaped around how your business actually run, not around what an off-the-shelf product assumes you need.": "Ferramentas adaptadas à forma como o seu negócio realmente funciona, e não ao que um produto pronto assume que precisa.",
+    "Internal tools & dashboards": "Ferramentas internas e painéis",
+    "Client & staff portals": "Portais para clientes e funcionários",
+    "Inventory & booking systems": "Sistemas de inventário e reservas",
+    "Database design & management": "Desenho e gestão de bases de dados",
+    "Role-based access control": "Controlo de acesso por função",
+    "Scalable architecture for growth": "Arquitectura escalável",
+    "Automation Solutions": "Soluções de Automação",
+    "We connect the tools you already use so data moves between them on its own (orders, enquiries, invoices). No manual retyping.": "Ligamos as ferramentas que já usa para que os dados passem entre elas automaticamente (encomendas, pedidos, facturas). Tudo sem redigitar.",
+    "Order & invoice automation": "Automação de encomendas e facturas",
+    "CRM & enquiry syncing": "Sincronização de CRM e pedidos",
+    "Workflow triggers between tools": "Fluxos automáticos entre ferramentas",
+    "Scheduled reports & data exports": "Relatórios e exportações agendadas",
+    "API integrations": "Integrações via API",
+    "Reduced manual data entry": "Menos introdução manual de dados",
+    "Why Choose Us": "Porquê Nós?",
+    "What we build is built for your needs": "O que criamos é feito para as suas necessidades",
+    "We don't believe in forcing every business into the same template. Our solutions are designed around your goals, processes, and users.": "Não forçamos todos os negócios a usar o mesmo modelo. As nossas soluções são desenhadas à volta dos seus objectivos, processos e utilizadores.",
+    "From idea to deployment": "Da ideia à implementação",
+    "We handle the development process from planning and design through development, testing, deployment, and ongoing improvements.": "Tratamos de todo o processo: planeamento, design, desenvolvimento, testes, implementação e melhorias contínuas.",
+    "We use technology that works": "Usamos tecnologia que funciona",
+    "We use modern technologies and practical engineering principles to build software that's maintainable, scalable, and ready for real-world use.": "Fazemos uso de tecnologias modernas e princípios práticos de engenharia para criar software fácil de manter, escalável e pronto para o mundo real.",
+    "SOME STUFF WE'VE DONE:": "ALGUNS DOS NOSSOS TRABALHOS:",
+    "Our Work": "Os nossos projectos",
+    "Gym Website": "Website de ginásio",
+    "A fast, mobile-first site for a local gym with class timetables, membership plans and an online sign-up form.": "Um site rápido, pensado para telemóvel, para um ginásio local, com horários, planos de adesão e inscrição online.",
+    "Visit": "Visitar",
+    "Car Ride Company Website": "Website de empresa de transporte",
+    "A modern website for a car ride company that showcases their services and allows users to book rides online.": "Um website moderno para uma empresa de transporte, que apresenta os serviços e permite reservar viagens online.",
+    "Project Management Platform": "Plataforma de gestão de projectos",
+    "A web platform for planning tasks, tracking progress and keeping teams aligned on deadlines.": "Uma plataforma web para planear tarefas, acompanhar o progresso e alinhar equipas com os prazos.",
+    "WHERE WE WANT TO GO": "PARA ONDE QUEREMOS IR",
+    "Our Goals": "Os nossos objectivos",
+    "Our Mission": "A nossa missão",
+    "To help businesses solve real-world problems through reliable, practical, and accessible software solutions.": "Ajudar as empresas a resolver problemas reais com soluções de software fiáveis, práticas e acessíveis.",
+    "Our Vision": "A nossa visão",
+    "To become THE go-to partner for businesses by making quality software effective, reliable, and easy to use. In short, we want you to think \"there has to be an app for this\" and think of us.": "Ser O parceiro de referência das empresas, com software de qualidade, eficaz, fiável e fácil de usar. Em resumo, queremos que pense \"tem de haver uma app para isto\" e se lembre de nós.",
+    "Our Values": "Os nossos valores",
+    "Fancy is cool, useful is cooler :)": "Bonito é bom, útil é melhor :)",
+    "Company Identity": "Identidade da empresa",
+    "About Us": "Sobre nós",
+    "Tiny Duck Softwares exists to help people and organizations across Mozambique move forward with confidence. We design and develop thoughtful, reliable digital solutions that simplify work, solve real problems, and support long-term growth.": "A Tiny Duck Softwares existe para ajudar pessoas e organizações em todo o Moçambique a avançar com confiança. Desenhamos e desenvolvemos soluções digitais com bastante atenção, que simplificam o trabalho, resolvem problemas e apoiam o crescimento a longo prazo.",
+    "We believe powerful software doesn’t need to be loud or complicated. It needs to be clear, dependable, and built with care. Every system we create is crafted to feel natural to use, easy to trust, and ready to grow alongside the people who depend on it.": "Acreditamos que um software poderoso não precisa de ser complexo e nem complicado. Precisa de ser claro, seguro e feito com cuidado. Cada sistema que criamos é pensado para ser fácil de usar, de confiar e pronto a crescer com quem dele depende.",
+    "We may be Tiny Duck, but we build software that carries serious weight.": "Somos a Tiny Duck, mas criamos software de grande peso.",
+    "Email:": "E-mail:",
+    "Phone:": "Telefone:",
+    "Address:": "Endereço:",
+    "Follow Us": "Siga-nos",
+    "Made with ❤️ in Mozambique.": "Feito com ❤️ em Moçambique.",
+    "© 2026 Tiny Duck Softwares. All rights reserved.": "© 2026 Tiny Duck Softwares. Todos os direitos reservados.",
+    "Back to top ↑": "Voltar ao topo ↑"
+};
+
+    const nodes = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.parentElement.closest('script, style, svg, .lang-switch')) continue;
+        const key = node.nodeValue.replace(/\s+/g, ' ').trim();
+        if (Object.hasOwn(pt, key)) nodes.push({ node, key, en: node.nodeValue });
+    }
+
+    const buttons = document.querySelectorAll('.lang-switch button');
+
+    function setLanguage(lang) {
+        nodes.forEach(({ node, key, en }) => {
+            node.nodeValue = lang === 'pt'
+                ? en.match(/^\s*/)[0] + pt[key] + en.match(/\s*$/)[0]
+                : en;
+        });
+        document.documentElement.lang = lang;
+        buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+        document.querySelector('.nav-toggle').setAttribute('aria-label', lang === 'pt' ? 'Abrir ou fechar o menu' : 'Toggle menu');
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+
+    buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
+
+    let saved;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (saved !== 'en') setLanguage('pt');
+})();
+</script>
 </body>
 </html>

@@ -257,4 +257,68 @@ html { scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px)); }
   }
 }
 
+/* ==========================================================
+   LANGUAGE SWITCH (EN / PT)
+   ========================================================== */
+.lang-switch {
+  display: flex;
+  flex-shrink: 0;
+  margin-left: 32px;
+  border: 2px solid #000;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.lang-switch button {
+  min-width: 40px;
+  padding: 8px 10px;
+  border: 0;
+  background: #fff;
+  color: #1b1b1b;
+  font: 700 0.9rem 'Urbanist', Arial, sans-serif;
+  cursor: pointer;
+}
+.lang-switch button[aria-pressed="true"] { background: #000; color: #fff; }
+.lang-switch button:focus-visible { outline: 2px solid #dc1822; outline-offset: -4px; }
 
+@media (max-width: 900px) {
+  .lang-switch { margin-left: 18px; }
+}
+
+/* phones: top bar, just left of the burger */
+@media (max-width: 700px) {
+  .lang-switch { margin: 0 10px 0 0; }
+  .lang-switch button { height: 42px; }
+  .nav-toggle { order: 1; flex-shrink: 0; }
+}
+
+@media (max-width: 400px) {
+  .navbar #nav-logo { width: 140px; }
+}
+
+/* Portuguese runs longer than English: let fixed-height boxes grow */
+html[lang="pt"] .about .about-bubble { height: auto; align-self: stretch; }
+html[lang="pt"] .services .neo-box,
+html[lang="pt"] .mission-box { height: auto; }
+html[lang="pt"] .work-process { height: auto !important; }
+html[lang="pt"] .identity-content,
+html[lang="pt"] .identity-content .left { height: auto; }
+
+/* ---------- Portuguese service cards: equal size, aligned content ---------- */
+html[lang="pt"] .services-content { grid-auto-rows: 1fr; align-items: stretch; }
+html[lang="pt"] .services-content .service { box-sizing: border-box; width: 100%; padding: 30px 24px; gap: 8px; hyphens: manual; text-align: left; }
+html[lang="pt"] .service-title h2 { height: 2.4em; line-height: 1.2; margin: 8px 0; text-wrap: balance; }
+html[lang="pt"] .service-description { height: auto; min-height: 6.75em; line-height: 1.35; display: block; overflow: visible; }
+html[lang="pt"] .service ul { margin-top: 12px; margin-bottom: 14px; line-height: 1.3; }
+html[lang="pt"] .service ul li { margin-bottom: 7px; }
+html[lang="pt"] .service-link { margin-top: auto; }
+
+@media (max-width: 1180px) {
+  html[lang="pt"] .services-content .service:last-child { width: calc(50% - 12px); }
+}
+
+@media (max-width: 700px) {
+  html[lang="pt"] .services-content { grid-auto-rows: auto; }
+  html[lang="pt"] .services-content .service:last-child { width: 100%; }
+  html[lang="pt"] .service-title h2 { height: auto; }
+  html[lang="pt"] .service-description { min-height: 0; }
+}
