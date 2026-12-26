@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Urbanist', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: whitesmoke;
+}
+
+.back-img {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+.section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+    font-size: 1em;
+}
+
+.page-title {
+    padding-bottom: 20px;
+    /* padding: 40px 0px 20px 0px; */
+    /* color: white; */
+}
+
+.section-container {
+    margin: 0 auto;
+    max-width: 1120px; 
+    position: relative;
+}
+
+.title-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.subtitle {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 58px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.section-title-line {
+    width: 35px;
+    height: 2px;
+    background-color: black;
+}
+
+/* .subtitle span {
+    color: black;
+} */
+
+
+
+.neo-box {
+    position: relative;
+    background: white;
+    border: 3px solid black;
+    border-radius: 3px;
+    box-shadow: -6px 6px 0 black;
+
+
+    padding: 30px;
+    /* width: 500px; */
+    /* height: 200px; */
+
+    text-align: justify;
+    hyphens: auto;
+    text-wrap: pretty;
+
+    z-index: 100;
+}
+
